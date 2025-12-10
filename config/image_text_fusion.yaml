@@ -1,0 +1,57 @@
+# config/image_text_fusion.yaml
+task: "fusion"
+selected_option: 2   # chọn 1 trong [1,2,3,4]
+
+# Fusion type: "concat", "dot", "attention"
+fusion_type: "attention"  # attention thường cho kết quả tốt nhất
+d_model: 768  # dimension for fusion
+
+options:
+  1:  # R2Gen baseline - SOTA cho MIMIC-CXR
+    vision_model_name: "microsoft/swin-tiny-patch4-window7-224"  # Swin Transformer tốt cho medical images
+    text_encoder_name: "microsoft/BiomedVLP-CXR-BERT-specialized"  # specialized cho chest X-ray
+    decoder_name: "GanjinZero/biobart-v2-base"  # BART variant for biomedical
+    
+  2:  # CheXbert + BioGPT - Strong text generation
+    vision_model_name: "microsoft/BiomedVLP-BioViL-T"  # ResNet-50 baseline
+    text_encoder_name: "emilyalsentzer/Bio_ClinicalBERT"  # CheXbert for radiology findings
+    decoder_name: "microsoft/BioGPT-Large"  # GPT for fluent generation
+    
+  3:  # BioViL-T optimized - Memory efficient
+    vision_model_name: "microsoft/BiomedVLP-BioViL-T"  # BioViL-T with vision encoder
+    text_encoder_name: "emilyalsentzer/Bio_ClinicalBERT"  # ClinicalBERT
+    decoder_name: "razent/SciFive-base-Pubmed_PMC"  # SciFive base (lighter)
+    
+  4:  # Vision Transformer + RadBERT - High performance
+    vision_model_name: "google/vit-base-patch16-224"  # ViT baseline
+    text_encoder_name: "zzxslp/RadBERT-RoBERTa-4m"  # RadBERT trained on radiology reports
+    decoder_name: "facebook/bart-base"  # Standard BART
+
+# Data paths
+train_json: "datasets/converted/train.jsonl"
+test_json: "datasets/converted/test.jsonl"
+val_json: "datasets/converted/dev.jsonl"  # validation set
+
+# Training hyperparameters
+batch_size: 4
+eval_batch_size: 4
+lr: 5e-5
+epochs: 10
+warmup_steps: 500
+gradient_accumulation_steps: 4  # effective batch size = 4 * 4 = 16
+
+# Logging and saving
+out_dir: "save/fusion"
+logging_steps: 50
+eval_epochs: 1  # evaluate every epoch
+save_epochs: 2  # save checkpoint every 2 epochs
+
+# Generation parameters
+max_length: 256  # longer for radiology reports
+num_beams: 4
+early_stopping: true
+no_repeat_ngram_size: 3
+length_penalty: 1.0
+
+# Optional: Early stopping patience
+early_stopping_patience: 3

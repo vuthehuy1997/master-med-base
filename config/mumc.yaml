@@ -1,0 +1,28 @@
+# config/mumc.yaml
+
+finetune_model: "mumc"
+
+# Base model / encoders
+image_encoder_name: "resnet50"   # hoặc model được MUMC pretrain nếu bạn có weights
+text_encoder_name: "bert-base-uncased"
+decoder_name: "facebook/bart-base"
+
+fusion_type: "concat"    # hoặc "dot" / "cross_attn"
+
+# Data paths
+train_json: "datasets/converted/train.jsonl"
+dev_json: "datasets/converted/dev.jsonl"
+test_json: "datasets/converted/test.jsonl"
+
+# Hyperparameters
+batch_size: 4
+lr: 3e-5
+epochs: 3
+max_input: 256
+max_target: 128
+img_size: 224
+num_beams: 4
+
+# Where to save
+out_dir: "checkpoints/mumc_finetuned"
+eval_output: "eval_outputs/mumc"

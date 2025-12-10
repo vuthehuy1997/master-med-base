@@ -1,0 +1,19 @@
+torch>=2.0
+transformers==4.56.2
+datasets>=2.12
+tqdm
+accelerate
+sentencepiece
+faiss-cpu
+pillow
+fastapi
+uvicorn
+torchvision
+timm
+pyyaml
+evaluate
+nltk rouge-score absl-py
+tensorboard
+sacremoses
+peft
+open-clip-torch

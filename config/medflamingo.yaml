@@ -1,0 +1,22 @@
+finetune_model: "medflamingo"   # hoặc "llava_med", "mumc"
+base_model: "med-flamingo/med-flamingo"  # HuggingFace repo hoặc đường dẫn local
+decoder: "facebook/bart-base"  # nếu cần decoder riêng
+text_encoder_name: "bert-base-uncased"
+vision_encoder_config:  # nếu cần
+  img_size: 224
+  transform: "center_crop"  # hoặc "resize"
+fusion_type: "concat"       # (nếu fusion)
+lora_r: 8
+lora_alpha: 16
+target_modules: ["q_proj","v_proj","k_proj"]  # or theo mô hình yêu cầu
+train_json: "datasets/converted/train.jsonl"
+dev_json: "datasets/converted/dev.jsonl"
+test_json: "datasets/converted/test.jsonl"
+batch_size: 2
+lr: 2e-5
+epochs: 3
+max_input: 256
+max_target: 128
+out_dir: "checkpoints/medflamingo_finetuned"
+eval_output: "eval_outputs/medflamingo"
+num_beams: 4

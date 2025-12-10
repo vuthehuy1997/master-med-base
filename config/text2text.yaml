@@ -1,0 +1,65 @@
+# config/text2text.yaml
+task: "text2text"
+selected_option: 1   # Recommended: Option 1 (BioBART) for medical report generation
+
+options:
+  1:  # BioBART-v2 (SOTA for biomedical text generation)
+    type: "seq2seq"
+    model_name: "GanjinZero/biobart-v2-base"
+    tokenizer: "GanjinZero/biobart-v2-base"
+    description: "BioBART-v2 trained on PubMed, best for medical summarization"
+    
+  2:  # BioGPT-Large (Causal LM for biomedical text)
+    type: "causal"
+    model_name: "microsoft/BioGPT-Large"
+    tokenizer: "microsoft/BioGPT-Large"
+    description: "Large GPT model trained on PubMed, strong generation"
+    
+  3:  # SciFive (Scientific T5)
+    type: "seq2seq"
+    model_name: "razent/SciFive-base-Pubmed_PMC"
+    tokenizer: "razent/SciFive-base-Pubmed_PMC"
+    description: "T5 trained on scientific literature"
+
+# Data paths
+train_json: "datasets/converted/train.jsonl"
+test_json: "datasets/converted/test.jsonl"
+val_json: "datasets/converted/test.jsonl"
+
+# Training hyperparameters
+batch_size: 16
+eval_batch_size: 16
+lr: 3e-5
+epochs: 10
+
+# Text processing
+max_input: 512
+max_target: 128
+
+# Optimization
+warmup_steps: 500
+gradient_accumulation_steps: 2  # effective batch = 16*2 = 32
+weight_decay: 0.01
+max_grad_norm: 1.0
+
+# Logging and checkpointing
+out_dir: "save/text2text"
+logging_steps: 50
+eval_epochs: 1
+save_epochs: 2
+
+# Generation parameters
+max_length: 128
+num_beams: 4
+early_stopping: true
+no_repeat_ngram_size: 3
+length_penalty: 1.0
+
+# Early stopping
+early_stopping_patience: 3
+metric_for_best_model: "bleu"
+
+# Additional settings
+fp16: true
+dataloader_num_workers: 4
+pin_memory: true

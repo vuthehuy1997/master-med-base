@@ -1,0 +1,34 @@
+task: "text2text"
+selected_option: 3   # chọn 1 trong [1,2,3]
+
+options:
+  1:  # BioBART (biomedical summarization/report)
+    type: "seq2seq"
+    model_name: "GanjinZero/biobart-v2-base"
+    tokenizer: "GanjinZero/biobart-v2-base"
+
+  2:  # BioGPT-Large (SOTA trên biomedical generation, PubMed benchmark)
+    type: "causal"
+    model_name: "microsoft/BioGPT-Large"
+    tokenizer: "microsoft/BioGPT-Large"
+
+# Data
+train_json: "datasets/converted/train.jsonl"
+test_json: "datasets/converted/test.jsonl"
+
+# Hyperparameters
+batch_size: 8
+eval_batch_size: 8
+lr: 3e-5
+epochs: 10
+max_input: 512
+max_target: 128
+
+# Training config
+out_dir: "save/text2text"
+warmup_steps: 100
+logging_steps: 50
+eval_steps: 500
+save_steps: 500
+gradient_accumulation_steps: 1
+early_stopping_patience: 2

@@ -1,0 +1,71 @@
+# config/image2text.yaml
+task: "image2text"
+selected_option: 4   # Recommend: Option 1 (BiomedCLIP SOTA)
+
+options:
+  1:  # BiomedCLIP + BioBART (SOTA for MIMIC-CXR, verified weights)
+    vision: "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224"
+    decoder: "GanjinZero/biobart-v2-base"
+    decoder_tokenizer: "GanjinZero/biobart-v2-base"
+    type: "seq2seq"
+    description: "BiomedCLIP vision encoder (SOTA on biomedical images) + BioBART decoder"
+    
+  2:  # OpenAI CLIP + SciFive (General CLIP with medical text decoder)
+    vision: "openai/clip-vit-base-patch32"
+    decoder: "razent/SciFive-base-Pubmed_PMC"
+    decoder_tokenizer: "razent/SciFive-base-Pubmed_PMC"
+    type: "seq2seq"
+    description: "OpenAI CLIP vision + SciFive T5-based medical decoder"
+    
+  3:  # BiomedCLIP + BioGPT (CLIP vision + GPT-style medical text generation)
+    vision: "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224"
+    decoder: "microsoft/BioGPT"
+    decoder_tokenizer: "microsoft/BioGPT"
+    type: "causal"
+    description: "BiomedCLIP + BioGPT causal decoder"
+    
+  4:  # CLIP + BART baseline (fully verified, reliable fallback)
+    vision: "openai/clip-vit-base-patch16"
+    decoder: "facebook/bart-base"
+    decoder_tokenizer: "facebook/bart-base"
+    type: "seq2seq"
+    description: "Standard CLIP + BART (reliable baseline)"
+
+# Data paths
+train_json: "datasets/converted/train.jsonl"
+test_json: "datasets/converted/test.jsonl"
+val_json: "datasets/converted/test.jsonl"
+
+# Training hyperparameters
+batch_size: 8
+eval_batch_size: 8
+lr: 3e-5
+epochs: 10
+
+# Optimization
+warmup_steps: 500
+gradient_accumulation_steps: 2  # effective batch = 8*2 = 16
+weight_decay: 0.01
+max_grad_norm: 1.0
+
+# Logging and checkpointing
+out_dir: "save/image2text"
+logging_steps: 50
+eval_steps: 500
+save_steps: 500
+
+# Generation parameters
+max_length: 256
+num_beams: 4
+early_stopping: true
+no_repeat_ngram_size: 3
+length_penalty: 1.0
+
+# Early stopping
+early_stopping_patience: 3
+metric_for_best_model: "bleu"
+
+# Additional settings
+fp16: true
+dataloader_num_workers: 4
+pin_memory: true

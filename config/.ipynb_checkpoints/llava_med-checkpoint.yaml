@@ -1,0 +1,34 @@
+# config/llava_med.yaml
+
+finetune_model: "llava_med"
+
+# Base model repo / checkpoint
+base_model: "microsoft/llava-med-v1.5-mistral-7b"  # hoặc đường dẫn local nếu bạn có
+
+# Tokenizers / encoders
+text_encoder_name: "llama-7b"   # có thể base llama nếu LLaVA-Med dùng LLaVA backbone
+decoder_name: "llama-7b"        # nếu model là seq2seq / causal LM dạng llama
+
+vision_encoder: 
+  name: "openai/clip-vit-large-patch14"  # hoặc vision module dùng trong LLaVA-Med
+  img_size: 336
+
+fusion_type: "concat"    # bạn có thể thay dot / cross_attn nếu implement được
+
+# Data paths
+train_json: "datasets/converted/train.jsonl"
+dev_json: "datasets/converted/dev.jsonl"
+test_json: "datasets/converted/test.jsonl"
+
+# Hyperparameters
+batch_size: 2
+lr: 2e-5
+epochs: 3
+max_input: 256
+max_target: 128
+img_size: 336
+num_beams: 4
+
+# Output & eval
+out_dir: "checkpoints/llava_med_finetuned"
+eval_output: "eval_outputs/llava_med"
