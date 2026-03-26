@@ -1,4 +1,6 @@
 checkpoints_old/*
 save/*
 datasets/*
-
+LLaMA-Factory-main/saves/*
+LLaMA-Factory-main/output/*
+.ipynb_checkpoints

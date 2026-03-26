@@ -245,7 +245,44 @@ INFO:__main__:Training completed!
 INFO:__main__:Best BLEU: 0.0000
 INFO:__main__:Models saved to: save/fusion/opt4_attention
 
+Validation Results:
+INFO:__main__:  Loss: 1.4519
+INFO:__main__:  BLEU: 0.0956
+INFO:__main__:  ROUGE-1: 0.4000
+INFO:__main__:  ROUGE-2: 0.2584
+INFO:__main__:  ROUGE-L: 0.3732
+INFO:__main__:No improvement. Patience: 3/3
+INFO:__main__:Early stopping triggered!
+INFO:__main__:==================================================
+INFO:__main__:Training completed!
+INFO:__main__:Best BLEU: 0.1005
+INFO:__main__:Models saved to: save/fusion/opt4_concat
 
+Validation Results:
+INFO:__main__:  Loss: 1.4297
+INFO:__main__:  BLEU: 0.1280
+INFO:__main__:  ROUGE-1: 0.4148
+INFO:__main__:  ROUGE-2: 0.2780
+INFO:__main__:  ROUGE-L: 0.3866
+INFO:__main__:No improvement. Patience: 1/3
+INFO:__main__:Checkpoint saved: save/fusion/opt4_dot/checkpoint_epoch_10.pt
+INFO:__main__:==================================================
+INFO:__main__:Training completed!
+INFO:__main__:Best BLEU: 0.1356
+INFO:__main__:Models saved to: save/fusion/opt4_dot
+
+INFO:__main__:Validation Results:
+INFO:__main__:  Loss: 1.3870
+INFO:__main__:  BLEU: 0.1310
+INFO:__main__:  ROUGE-1: 0.4333
+INFO:__main__:  ROUGE-2: 0.2849
+INFO:__main__:  ROUGE-L: 0.4029
+INFO:__main__:✓ New best model saved! BLEU: 0.1310
+INFO:__main__:Checkpoint saved: save/fusion/opt4_attention/checkpoint_epoch_10.pt
+INFO:__main__:==================================================
+INFO:__main__:Training completed!
+INFO:__main__:Best BLEU: 0.1310
+INFO:__main__:Models saved to: save/fusion/opt4_attention
 
 # image2text
 

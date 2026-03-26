@@ -1,6 +1,6 @@
 # config/image_text_fusion.yaml
 task: "fusion"
-selected_option: 2   # chọn 1 trong [1,2,3,4]
+selected_option: 3   # chọn 1 trong [1,2,3,4]
 
 # Fusion type: "concat", "dot", "attention"
 fusion_type: "attention"  # attention thường cho kết quả tốt nhất

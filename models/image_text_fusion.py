@@ -225,8 +225,24 @@ class ImageTextFusionModel(nn.Module):
             img_proj = None
             img_mask = None
 
+        ################################
         # Text encoding
         txt_out = self.txt_enc(input_ids=input_ids, attention_mask=attention_mask)
+        # # ===== Text encoding (FIX token_type_ids issue) =====
+        # if hasattr(self.txt_enc.config, "type_vocab_size") and self.txt_enc.config.type_vocab_size == 1:
+        #     # Bio_ClinicalBERT, ClinicalBERT, etc.
+        #     txt_out = self.txt_enc(
+        #         input_ids=input_ids,
+        #         attention_mask=attention_mask,
+        #         token_type_ids=None,   # 🔥 FIX QUAN TRỌNG
+        #     )
+        # else:
+        #     # BERT-like models with token_type_embeddings >= 2
+        #     txt_out = self.txt_enc(
+        #         input_ids=input_ids,
+        #         attention_mask=attention_mask,
+        #     )
+        #################################
         txt_feats = txt_out.last_hidden_state  # (B, n_txt, txt_h)
         txt_proj = self.text_proj(txt_feats)  # (B, n_txt, d_model)
         txt_mask = attention_mask.bool() if attention_mask is not None else torch.ones((bsz, txt_proj.size(1)), device=txt_proj.device, dtype=torch.bool)
